@@ -1,0 +1,92 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Kimya satışında miktar, vade, teslim ve mükerrer sipariş kontrolünü dört örnekle deneyin."><meta name="referrer" content="no-referrer"><title>Sipariş Masası • Alkali</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f2;color:#122b34;font:16px/1.5 'Segoe UI',sans-serif}header{background:#102d39;color:white}main,header>div{width:min(1160px,94%);margin:auto}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding:17px 0}header b{font-size:20px}header span{font-size:13px;color:#b5e5de}.logo{display:inline-block;width:15px;height:20px;background:#52dec1;border-radius:80% 15% 70% 70%;transform:rotate(-30deg);margin-right:13px;vertical-align:middle}main{padding:26px 0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-1.1px;margin:0 0 7px}p{margin:6px 0 14px}small,.muted{color:#526973;font-size:14px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}button,select,input{font:inherit;font-size:15px;border-radius:9px;padding:11px 14px;border:1px solid #c9d5d7;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#138975}button[aria-pressed=true]{background:#183e4a;color:white}button:disabled{opacity:.5;cursor:default}.grid{display:grid;grid-template-columns:1fr 1.13fr;gap:16px;align-items:start}article,details{background:white;border-radius:16px;border:1px solid #d8e2e2;padding:24px;box-shadow:0 3px 5px #17343e04}h2{font-size:20px;letter-spacing:-.45px;margin:0 0 14px}b{font-weight:650}.cap{font-size:12px;font-weight:700;letter-spacing:1.4px;color:#207465;margin-bottom:10px}blockquote{margin:12px 0 18px;background:#e9f3f4;border-radius:4px 16px 16px 16px;padding:17px;font-size:19px;line-height:1.55}mark{background:#ffdc95;color:#552c04;padding:1px 3px;border-radius:4px}.line{border-top:1px solid #e6eded;padding:9px 0;font-size:14px}.line b{text-align:right}.line span{color:#526973}.flag{border-radius:9px;padding:13px 15px;background:#fff1da;color:#834207;margin:0 0 14px}.ok{background:#d8f5ec;color:#075d49}.stop{color:#8b2a2a;background:#ffebeb}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.primary{color:white;background:#08765f;border-color:#08765f}.metric{font-size:29px;font-weight:700;letter-spacing:-.8px}#reply{border-left:3px solid #589eab;padding:5px 15px;margin:12px 0}details{margin:16px 0}summary{cursor:pointer;font-weight:650}label{display:grid;gap:6px;max-width:100%;font-size:14px}input{width:135px}footer{text-align:center;font-size:13px;color:#516974}#answer{margin-top:8px}.scale{display:flex;gap:10px;margin:10px 0 18px}.scale>div{flex:1;background:#f1f6f6;padding:13px;border-radius:10px}.scale i{display:block;height:6px;border-radius:4px;background:#159983;margin:9px 0 4px}.scale>div+div i{background:#dc8525}.scale small{display:block}.scale strong{font-size:24px} @media(max-width:760px){.grid{grid-template-columns:1fr}article,details{padding:17px}nav button{flex:1 0 44%;padding:10px 5px;font-size:14px}.line{gap:5px}.line b{max-width:67%}header>div{gap:3px}blockquote{font-size:17px}main{padding:16px 0}.actions button{flex:1 1 150px}}@media print{nav,button,details,footer{display:none}article{break-inside:avoid}}
+
+#lab{border:2px solid #08765f;margin:0 0 22px}#lab summary{color:#075d49;font-size:18px}#lab .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}#lab input,#lab select{width:100%;min-width:0}#lab label{font-weight:600}#lab .flag{margin:12px 0;padding:14px}#lab ul{padding-left:20px;margin:6px 0}#lab li{padding:4px 0}#lab .muted{margin-top:14px}a{color:#086250}summary{cursor:pointer}.tag{background:#d8f5ec;color:#075d49;padding:4px 8px;border-radius:6px;font-size:12px}#reset{font-size:14px} @media(max-width:760px){#lab{padding:14px}#lab .fields{grid-template-columns:1fr 1fr}#lab select,#lab input{font-size:16px;padding:8px 4px}#lab label{min-width:0}#lab .wide{grid-column:1/-1}nav{margin:12px 0}#lab summary{font-size:16px}}
+</style>
+<header><div><b><i class="logo"></i>Sipariş Masası</b><span>ALKALİ &nbsp; / &nbsp; KURGU VERİ &nbsp; • &nbsp; v0.1.0</span></div></header>
+<main><div class="row"><h1>Müşteri ne istedi, ekip ne girmeli?</h1><button id="reset">↺ Baştan başla</button></div>
+<div class="muted">Senaryo seçin veya kendi örnek miktarınızı deneyin. Kural tabanlı demo. Canlı yapay zekâ, SAP bağlantısı ve veri gönderimi yok.</div>
+<nav id="nav"></nav>
+<details id="lab"><summary>Kendiniz deneyin &nbsp; <span class="tag">Canlı hesap</span></summary>
+<p class="muted">Kütlece %50 sıvı kostik için kurgu sipariş. Yalnızca örnek değerler girin. Gerçek şirket verisi kullanmayın.</p>
+<div class="fields">
+<label>Miktar (ton)<input type="number" id="amt" min="0.001" max="10000" step="0.001" value="30"></label>
+<label>Hazır (ton)<input type="number" id="stock" min="0" max="10000" step="0.001" value="24"></label>
+<label class="wide">Miktar türü<select id="basis"><option value="net">Net çözelti</option><option value="active">Aktif madde</option><option value="unknown">Belirsiz</option></select></label>
+<label>Vade (gün)<input type="number" min="0" max="365" id="term" value="60"></label>
+<label>Anlaşma (gün)<input type="number" min="0" max="365" id="deal" value="30"></label>
+<label class="wide">Müşteri eşleşmesi<select id="match"><option>Tek müşteri</option><option>Benzer iki unvan</option><option>Eşleşme yok</option></select></label>
+<label class="wide">Satış kanalı<select id="channel"><option>Doğrulandı</option><option>Bayi yetkisi belirsiz</option></select></label>
+<label class="wide">Sipariş numarası<select id="dupe"><option>Yeni numara</option><option>Aynı numara kayıtlı</option></select></label>
+</div><div id="verdict" aria-live="polite"></div><div class="actions"><button id="clean">Sorunsuz örnek</button><button id="defaults">İlk değerlere dön</button></div>
+<small>Bu hesap yalnızca yukarıdaki alanları denetler. Fiyat, kredi, parti analizi ve sevk uygunluğu kontrol edilmez. SAP kaydı oluşturulmaz.</small></details><section class="grid"><article id="source"></article><article id="result" aria-live="polite"></article></section>
+<details><summary>İş yükü hesabı &nbsp;·&nbsp; Kendi sürelerinizi deneyin</summary>
+<p class="muted">Örnek değerlerdir. Yeni sürenin içine teyit, istisna ve insan kontrolü de girer.</p>
+<div class="row"><label>Aylık sipariş<input id="vol" type="number" min="0" value="600"></label><label>Kapsama giren %<input id="share" type="number" min="0" max="100" value="60"></label><label>Bugün • dakika<input id="old" type="number" min="0" value="8"></label><label>Pilotta • dakika<input id="next" type="number" min="0" value="4"></label><div><div id="hours" class="metric"></div><small>Aylık kapasite farkı</small></div></div>
+<p class="muted">Aylık adet × kapsama oranı × dakika farkı ÷ 60. Bu değer nakit tasarrufu veya işten çıkarma hedefi değildir.</p></details>
+<footer><a href="https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi" target="_blank" rel="noopener noreferrer">Kaynak kodu ve kurulum</a> &nbsp; • &nbsp; Kimya satış operasyonları</footer></main>
+<script>
+const $=id=>document.getElementById(id), cases=[
+['01   Miktar teyidi','AX-481','Merhaba, 14 Mayıs 2027 için Gebze tesisine <mark>20 ton %50 sıvı kostik</mark> istiyoruz. Dökme olacak, 30 gün vade.','20 ton · baz belirsiz'],
+['02   Teslim ve vade','AX-482','Gebze’ye 14 Mayıs 2027 teslim <mark>30 ton net çözelti</mark>, %50 sıvı kostik, dökme. Bu kez <mark>60 gün</mark> olsun.','30 ton net çözelti'],
+['03   Tekrar gelen talep','AX-479','AX-479 numaralı siparişi yeniden iletiyorum. 14 Mayıs 2027, Gebze, dökme %50 sıvı kostik, 10 ton net çözelti, 30 gün.','10 ton net çözelti'],
+['04   Eksiksiz talep','AX-483','Gebze tesisi için 14 Mayıs 2027 teslim 15 ton net çözelti, %50 sıvı kostik, dökme, 30 gün vade.','15 ton net çözelti']];
+let c=0,choice='',review=false,confirm=false;
+const row=(a,b)=>'<div class="row line"><span>'+a+'</span><b>'+b+'</b></div>',act=(t,k,primary=false)=>'<button data-set="'+k+'" class="'+(primary?'primary':'')+'">'+t+'</button>',flag=(t,cl='')=>'<div class="flag '+cl+'"><b>'+t+'</b></div>';
+function draw(){
+ let [title,po,msg,qty]=cases[c],tons=[choice==='active'?40:choice==='net'?20:0,30,10,15][c],days=c===1?60:30,available=24;
+ $('nav').innerHTML=cases.map((v,i)=>'<button aria-pressed="'+(c===i)+'" data-case="'+i+'">'+v[0]+'</button>').join('');
+ $('source').innerHTML='<div class="cap">01 &nbsp; GELEN SİPARİŞ / '+po+'</div><h2>Örnek Endüstri A.Ş.</h2><blockquote>'+msg+'</blockquote>'+row('Ürün','%50 sıvı kostik · dökme')+row('Miktar',qty)+row('Teslim yeri','Gebze · tek eşleşme')+row('Teslim tarihi','14 Mayıs 2027')+row('İstenen vade',days+' gün')+'<p class="muted">Sipariş no ve firma, örnek belgenin başlığından alınır.</p><div class="cap">ÖRNEK ŞİRKET KAYITLARI</div>'+row('Ürün kodu','ALK-050-D')+row('Tarihte karşılanabilir','24 ton çözelti')+row('Anlaşmalı vade','30 gün')+row('Kayıtlı sipariş','AX-479 · 10 ton');
+ let html='<div class="cap">02 &nbsp; KARAR VE GEREKÇE</div>';
+ if(!c)html+='<h2>20 ton hangi miktarı ifade ediyor?</h2><div class="scale"><div><small>Net çözelti ise</small><strong>20 ton</strong><i style="width:50%"></i><small>10 ton aktif</small></div><div><small>Aktif madde ise</small><strong>40 ton</strong><i></i><small>20 ton aktif</small></div></div><small>Kütlece %50 varsayımıyla net çözelti = aktif miktar ÷ 0,50. Gerçek üründe sözleşme ve analiz değeri esas alınır.</small><div class="actions">'+act('Teyit · net çözelti','net',choice==='net')+act('Teyit · aktif madde','active',choice==='active')+'</div>';
+ let reply='';
+ if(c===2){html+=flag('Durduruldu · Aynı sipariş numarası mevcut','stop')+'<p>Bu müşteri için AX-479 kayıtlı. Yeni sipariş açmadan önce mevcut kaydı karşılaştırın. Revizyon gelmişse değişiklik sürecine yönlendirin.</p>';reply='AX-479 numaralı talebiniz kayıtlarımızda bulunuyor. Bu iletiniz bir değişiklik talebi mi, yoksa önceki siparişin kopyası mı?'}
+ else if(!tons){html+=flag('Teyit bekliyor · Miktar otomatik seçilmedi');reply='20 ton ile sevk edilecek net çözelti miktarını mı, yoksa aktif madde miktarını mı kastediyorsunuz?'}
+ else{
+ let gap=Math.max(0,tons-available),late=days>30;
+ html+=row('Sevk edilecek net miktar',tons+' ton')+row('Aktif madde eşdeğeri',tons/2+' ton')+row('Miktar kaynağı',!c?'Örnek müşteri teyidi':'Sipariş metni');
+ if(gap||late){
+ if(gap)html+=flag('Planlama · '+gap+' ton açık var','stop')+'<p>Talep '+tons+' ton. İstenen tarihte örnek kayıtta 24 ton karşılanabiliyor. Kalan miktar için tarih kesinleşmedi.</p>';
+ if(late)html+=flag('Finans · '+(days-30)+' gün ilave vade')+'<p>60 gün talep edilmiş. Anlaşma 30 gün. Yetkili onayı olmadan değiştirilmez.</p>';
+ reply='Talebinizi aldık. Teslim planını'+(late?' ve vade talebinizi':'')+' ilgili ekiplerimizle kontrol edip size döneceğiz.';
+ }else{
+ html+=flag(confirm?'İnceleme tamamlandı · Yerel ön kayıt':'Kontroller geçti · Satış incelemesine hazır','ok');
+ html+=row('Örnek müşteri / tesis','M-017 / G-01')+row('Kalem','ALK-050-D · '+(tons*1000).toLocaleString('tr-TR')+' kg')+row('Talep edilen tarih','14.05.2027')+row('Ödeme koşulu','30 gün');
+ html+='<p class="muted">Gerçek işlem öncesinde fiyat, kredi, sevkiyat ve ürün uygunluğu yetkili sistemde ayrıca kontrol edilir.</p>';
+ if(!confirm)html+='<div class="actions">'+act('Ön kaydı incele','review',true)+'</div>';
+ if(review&&!confirm)html+='<p>'+po+' • '+tons+' ton net çözelti • Gebze. Yalnız ekrandaki örnek taslak incelendi olarak işaretlenecek.</p><div class="actions">'+act('İnceledim','confirm',true)+act('Geri dön','back')+'</div>';
+ if(confirm)html+='<p>Ön kayıt '+po+' için inceleme tamamlandı. SAP belgesi yaratılmadı.</p>';
+ reply='Talebinizi aldık. '+tons+' ton net çözelti için teslim ve ticari koşul kontrolünün ardından teyit vereceğiz.';
+ }}
+ $('result').innerHTML=html+'<div class="cap" style="margin-top:18px">YANIT TASLAĞI · GÖNDERİLMEDİ</div><div id="reply">'+reply+'</div>';
+}
+function reset(){choice='';confirm=review=false;draw()}
+$('reset').onclick=()=>{c=0;reset()};$('nav').onclick=e=>{if(e.target.dataset.case!=null){c=+e.target.dataset.case;reset()}};
+$('result').onclick=e=>{let k=e.target.dataset.set;if(!k)return;if(['net','active'].includes(k)){choice=k;review=confirm=false}else {review=k==='review';confirm=k==='confirm'}draw()};
+function calc(){let a=['vol','share','old','next'].map(id=>$(id));$('hours').textContent=a.some(x=>x.value===''||!x.validity.valid)?'Değeri kontrol edin':(a[0].value*a[1].value*(a[2].value-a[3].value)/6000).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat'}
+
+const nums=['amt','stock','term','deal'],opts=['basis','match','channel','dupe'];
+function simulate(){
+ const view=$('verdict'),f=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:3});
+ if(nums.some(id=>!$(id).value||!$(id).validity.valid)){view.innerHTML=flag('Miktar, stok ve vadeleri geçerli aralıkta girin.','stop');return}
+ const [mass,stock,term,deal]=nums.map(id=>+$(id).value),basis=$('basis').value;
+ const need=basis==='unknown'?null:Math.round(mass*1000)*(basis==='active'?2:1),issues=[];
+ if($('dupe').selectedIndex)issues.push('Sipariş no • Önceki kaydı açın. Revizyon mu, tekrar mı? Yeni kayıt beklesin.');
+ if($('match').selectedIndex)issues.push('Müşteri • Unvan yeterli değil. Tekil cari kodu ve teslim noktasını doğrulayın.');
+ if($('channel').selectedIndex)issues.push('Satış • Bayi veya doğrudan satış yetkisini kontrol edin. Fiyat teklifi beklesin.');
+ if(need===null)issues.push('Miktar • Net çözelti mi, aktif madde mi? Müşteriden teyit alın.');
+ else if(need>Math.round(stock*1000))issues.push('Planlama • '+f((need-Math.round(stock*1000))/1000)+' ton açık. Teslim tarihini teyit etmeyin.');
+ if(term>deal)issues.push('Finans • '+(term-deal)+' gün ek vade. Yetkili onayı ve ticari koşul kontrolü gerekiyor.');
+ if(term<deal)issues.push('Satış • İstenen vade anlaşmadan '+(deal-term)+' gün kısa. Yeni koşulu yazılı doğrulayın.');
+ view.innerHTML=flag(issues.length?'Beklet · '+issues.length+' kontrol gerekiyor':'Satış incelemesine hazır',issues.length?'stop':'ok')+
+ row('Net çözelti ihtiyacı',need===null?'Teyit bekliyor':f(need)+' kg')+
+ '<ul>'+issues.map(t=>'<li>'+t+'</li>').join('')+'</ul><small>Kaynaklar • Örnek sipariş, şirket koşulları ve stok miktarı yukarıdaki alanlardan alınır. Sabit derişim %50.</small>';
+}
+function initLab(good){nums.forEach((id,i)=>$(id).value=(good?[15,24,30,30]:[30,24,60,30])[i]);opts.forEach(id=>$(id).selectedIndex=0);simulate()}
+$('lab').oninput=simulate;$('lab').onchange=simulate;$('clean').onclick=()=>initLab(true);$('defaults').onclick=()=>initLab(false);
+$('lab').ontoggle=()=>{if($('lab').open){$('source').parentElement.hidden=true;$('source').parentElement.style.display='none';document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed','false'))}else{$('source').parentElement.hidden=false;$('source').parentElement.style.display='';draw()}};
+$('nav').addEventListener('click',()=>{$('lab').open=false});
+$('reset').addEventListener('click',()=>{$('lab').open=false;initLab(false);['vol','share','old','next'].forEach((id,i)=>$(id).value=[600,60,8,4][i]);calc()});
+['vol','share','old','next'].forEach(id=>$(id).oninput=calc);draw();calc();simulate();
+</script></html>

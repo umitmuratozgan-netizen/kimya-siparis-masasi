@@ -1,0 +1,11 @@
+const {chromium}=require('playwright-core'),{pathToFileURL}=require('url'),path=require('path'),assert=require('assert');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking']});try{
+for(const width of [390,1366]){
+const p=await b.newPage({viewport:{width,height:width==390?844:900},offline:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(2500);
+await p.goto(pathToFileURL(path.resolve('index.html')).href);
+let has=async t=>{assert((await p.locator('#result').innerText()).includes(t),t);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))},click=async k=>p.locator('[data-set="'+k+'"]').click();
+await has('Teyit bekliyor');await click('active');await has('16 ton açık');await click('net');await has('20.000 kg');await click('review');await click('confirm');await has('SAP belgesi yaratılmadı');await click('active');await has('16 ton açık');
+for(let [i,t] of [[1,'6 ton açık'],[2,'Aynı sipariş'],[3,'15.000 kg']]){await p.locator('[data-case="'+i+'"]').click();await has(t);if(i===1)await has('30 gün ilave')}
+await p.locator('summary').last().click();assert.equal(await p.innerText('#hours'),'24 saat');await p.fill('#share','101');assert.equal(await p.innerText('#hours'),'Değeri kontrol edin');await p.click('#reset');await has('Teyit bekliyor');assert.deepEqual(errors,[]);await p.click('#lab summary');let check=async t=>{assert((await p.innerText('#verdict')).includes(t),t);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
+await check('6 ton açık');await p.selectOption('#basis','active');await check('36 ton açık');await p.selectOption('#basis','unknown');await check('Teyit bekliyor');await p.click('#clean');await check('incelemesine hazır');await p.selectOption('#match',{index:1});await check('cari kodu');await p.selectOption('#channel',{index:1});await check('Bayi');await p.selectOption('#dupe',{index:1});await check('Revizyon');await p.fill('#amt','-1');await check('geçerli');await p.click('#reset');await p.locator('#result').waitFor();await has('Teyit bekliyor');assert.deepEqual(errors,[]);console.log('PASS',width);await p.close()}
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
