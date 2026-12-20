@@ -2,9 +2,17 @@
 
 **Bir müşteri “20 ton %50 sıvı kostik” istediğinde ne kadar ürün sevk edersiniz?** Miktar net çözeltiyi ifade ediyorsa 20 ton, aktif maddeyi ifade ediyorsa kütlece %50 varsayımıyla 40 ton çözelti gerekir. Sözleşme ve sipariş bu ayrımı netleştirmiyorsa önce teyit alınır.
 
-[**Tarayıcıda deneyin**](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/) · [**v0.2.0 indir**](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/releases/tag/v0.2.0) · [Kurumsal bağlantı rehberi](docs/entegrasyon.md)
+[**Tarayıcıda deneyin**](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/) · [**v0.3.0 indir**](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/releases/tag/v0.3.0) · [Kurumsal bağlantı rehberi](docs/entegrasyon.md)
 
 Satış, finans ve planlama ekipleri için Türkçe, kural tabanlı bir **ön değerlendirme prototipi**. Telefon ve bilgisayarda çalışır. Kullanıcı hesabı, API anahtarı veya ERP lisansı gerekmez. Yalnızca kurgu örnekler girin.
+
+## Yönetici asistanı
+
+[**Satış raporunu açın**](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/yonetici.html) · [İş yükü ve yatırım hesabı](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/yonetici.html#kapasite)
+
+“Bugün”, “son on gün ihracat” veya “son 15 gün kostik” yazın. Ürün, pazar, tonaj, net satış ve katkı dökümünü inceleyin. Eksi katkılı örnek belgeleri seçip CSV olarak indirebilirsiniz. İş yükü hesabı sipariş ve raporlama sürelerini ayrı tutar. Çalışan eşdeğeri kapasite ölçüsüdür, işten çıkarma veya nakit tasarrufu tahmini değildir.
+
+60 günlük tüm kayıtlar tarayıcıda üretilen kurgu verilerdir. Dönemler cihaz tarihine göre belirlenir. Komutlar sınırlı Türkçe kalıplarla eşleşir. Canlı ERP, yapay zekâ modeli veya Skydive bağlantısı bulunmaz. Sesle komut ve seslendirme cihaz desteğine bağlıdır. Mikrofon yalnız isteğe bağlı olarak açılır. Tarayıcı ses tanıma için harici hizmet kullanabilir. Gizli bilgi söylemeyin. Çevrimdışıyken yazı ve düğmeleri kullanın.
 
 ## Fiyat teklifi hazırlayın
 
@@ -34,7 +42,7 @@ Satış, finans ve planlama ekipleri için Türkçe, kural tabanlı bir **ön de
 
 ## Yerel kullanım
 
-Sürümden **index.html** dosyasını indirin ve tarayıcıda açın. Bu tek dosya çevrimdışı çalışır. Uygulama form alanlarını sunucuya göndermez, analitik veya kalıcı kayıt kullanmaz. GitHub Pages üzerinde sayfanın açılması normal bir internet isteğidir. Paylaşımlı cihazda gerçek veri girmeyin.
+Sürümden **index.html** ve **yonetici.html** dosyalarını aynı klasöre indirin ve tarayıcıda açın. Her iki ekran da ayrı ayrı çevrimdışı çalışır. Uygulama form alanlarını sunucuya göndermez, analitik veya kalıcı kayıt kullanmaz. GitHub Pages üzerinde sayfanın açılması normal bir internet isteğidir. Paylaşımlı cihazda gerçek veri girmeyin.
 
 **Sürüm sınırı** — Serbest metin okuma, yapay zekâ çıkarımı, OCR, gerçek cari eşleştirme, kimlik doğrulama, SAP sorgusu ve kayıt işlemi yoktur. Örnek mesaj alanları önceden tanımlıdır. Hesap ve karar kuralları tarayıcıda çalışır. Bu sürümle canlı sipariş yönetmeyin.
 
@@ -46,11 +54,12 @@ Güncel Node.js, Google Chrome ve test amaçlı playwright-core gerekir. Depo k�
 npm install --no-save --ignore-scripts playwright-core
 node tests/demo.cjs
 node tests/quote.cjs
+node tests/manager.cjs
 ```
 
 Testler 390 ve 1366 pikselde dört senaryoyu, özel girişleri, yanlış değerleri, sıfırlamayı ve yatay taşmayı kontrol eder. Test süreci internetsiz tarayıcı bağlamı kullanır.
 
 [Bir hata bildirin](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/issues). Yalnızca kurgu örnek kullanın. Müşteri belgeleri, sistem erişimleri veya şirket ekran görüntüleri paylaşmayın.
 
-**Sürüm** 0.2.0 · **Kullanım** Demoyu bağlantıdan veya indirerek değerlendirebilirsiniz. Ticari dağıtım ve kodun başka üründe kullanımı için ayrıca izin alın.
+**Sürüm** 0.3.0 · **Kullanım** Demoyu bağlantıdan veya indirerek değerlendirebilirsiniz. Ticari dağıtım ve kodun başka üründe kullanımı için ayrıca izin alın.
 
