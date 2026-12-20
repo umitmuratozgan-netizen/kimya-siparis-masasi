@@ -2,9 +2,15 @@
 
 **Bir müşteri “20 ton %50 sıvı kostik” istediğinde ne kadar ürün sevk edersiniz?** Miktar net çözeltiyi ifade ediyorsa 20 ton, aktif maddeyi ifade ediyorsa kütlece %50 varsayımıyla 40 ton çözelti gerekir. Sözleşme ve sipariş bu ayrımı netleştirmiyorsa önce teyit alınır.
 
-[**Tarayıcıda deneyin**](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/) · [**v0.1.0 indir**](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/releases/tag/v0.1.0) · [Kurumsal bağlantı rehberi](docs/entegrasyon.md)
+[**Tarayıcıda deneyin**](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/) · [**v0.2.0 indir**](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/releases/tag/v0.2.0) · [Kurumsal bağlantı rehberi](docs/entegrasyon.md)
 
 Satış, finans ve planlama ekipleri için Türkçe, kural tabanlı bir **ön değerlendirme prototipi**. Telefon ve bilgisayarda çalışır. Kullanıcı hesabı, API anahtarı veya ERP lisansı gerekmez. Yalnızca kurgu örnekler girin.
+
+## Fiyat teklifi hazırlayın
+
+[Doğrudan fiyat teklifini açın](https://umitmuratozgan-netizen.github.io/kimya-siparis-masasi/#teklif). Net ton fiyatı, indirim, ek navlun, para birimi, geçerlilik ve örnek KDV oranını kontrol edin. **Yazdır / PDF kaydet** yalnız teklif taslağını yazdırır. JSON dosyası teknik ekiplerin alanları incelemesi içindir. Gerçek sipariş veya teklif gönderilmez.
+
+[Alanlar, hesap ve ERP bağlantı planı](docs/teklif.md)
 
 ## Bir dakikada deneyin
 
@@ -39,10 +45,12 @@ Güncel Node.js, Google Chrome ve test amaçlı playwright-core gerekir. Depo k�
 ```sh
 npm install --no-save --ignore-scripts playwright-core
 node tests/demo.cjs
+node tests/quote.cjs
 ```
 
 Testler 390 ve 1366 pikselde dört senaryoyu, özel girişleri, yanlış değerleri, sıfırlamayı ve yatay taşmayı kontrol eder. Test süreci internetsiz tarayıcı bağlamı kullanır.
 
 [Bir hata bildirin](https://github.com/umitmuratozgan-netizen/kimya-siparis-masasi/issues). Yalnızca kurgu örnek kullanın. Müşteri belgeleri, sistem erişimleri veya şirket ekran görüntüleri paylaşmayın.
 
-**Sürüm** 0.1.0 · **Kullanım** Demoyu bağlantıdan veya indirerek değerlendirebilirsiniz. Ticari dağıtım ve kodun başka üründe kullanımı için ayrıca izin alın.
+**Sürüm** 0.2.0 · **Kullanım** Demoyu bağlantıdan veya indirerek değerlendirebilirsiniz. Ticari dağıtım ve kodun başka üründe kullanımı için ayrıca izin alın.
+
